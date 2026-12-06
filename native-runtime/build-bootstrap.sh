@@ -5,8 +5,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ -z "${JAVA_HOME:-}" && -x /usr/libexec/java_home ]]; then
-  JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+if [[ -z "${JAVA_HOME:-}" ]]; then
+  if [[ -x /usr/libexec/java_home ]]; then
+    JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+  elif [[ -d /home/matthew-hale/.local/opt/android-studio/jbr ]]; then
+    JAVA_HOME="/home/matthew-hale/.local/opt/android-studio/jbr"
+  fi
+fi
+if [[ -n "${JAVA_HOME:-}" ]]; then
+  export PATH="$JAVA_HOME/bin:$PATH"
 fi
 javac="${JAVA_HOME:+$JAVA_HOME/bin/}javac"
 jar="${JAVA_HOME:+$JAVA_HOME/bin/}jar"

@@ -1,6 +1,11 @@
 package fr.spotifeur.ui.theme
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+
+val LightColorScheme = lightColorScheme()
+val DarkColorScheme = darkColorScheme()
 
 val BrandPurpleDark = Color(0xFF1E1234)
 val BrandPurplePrimary = Color(0xFFAB47BC)
